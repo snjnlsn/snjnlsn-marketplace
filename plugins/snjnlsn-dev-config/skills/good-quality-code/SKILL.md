@@ -85,7 +85,8 @@ Apply this section to Elixir code only.
 - Add `@doc` to public functions. For behaviour callbacks, use the behaviour's
   documentation and add local documentation when the implementation introduces
   constraints or side effects that callers need to know. For an intentionally
-  hidden public function, use `@doc false`.
+  hidden public function, use `@doc false`. Omit `@doc`, including `@doc false`,
+  on private functions (`defp`).
 - Mark behaviour callback implementations with `@impl true` or the specific
   behaviour module. Use the module when it is needed to identify the contract.
 - Add meaningful `@spec` declarations to public and private functions. Describe
