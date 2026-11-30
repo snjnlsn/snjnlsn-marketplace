@@ -35,6 +35,9 @@ code within the task's scope; do not expand a change into a repository-wide clea
   field inspection and deeply nested conditionals.
 - Isolate side effects at boundaries. Keep core business logic pure whenever
   practical, and make it testable without mocks.
+- Use one database transaction when a business rule requires multiple database
+  actions to succeed or fail together. Commit only after all required actions
+  succeed. If any required action fails, roll back all changes in the transaction.
 - When asked to refactor or clean up, remove code, tests, fixtures, skips,
   config, and docs that were introduced before the refactor and are now dead,
   redundant, or asserting obsolete behavior. Keep that cleanup in the same
